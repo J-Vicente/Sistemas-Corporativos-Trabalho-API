@@ -1,45 +1,12 @@
 @base = http://localhost:8080
 # Copie o accessToken retornado pelo login para @token antes das chamadas protegidas.
-@token = COLE_O_TOKEN_AQUI
-
-### Registro público: sempre cria SOLICITANTE
-POST {{base}}/auth/registrar
-Content-Type: application/json
-
-{"nome":"Solicitante de demonstração","email":"solicitante.novo@ifrn.edu.br","senha":"Solicitante123!","matricula":"S0098"}
-
-### Login ADMIN seed
-POST {{base}}/auth/login
-Content-Type: application/json
-
-{"email":"admin@ifrn.edu.br","senha":"Admin123!"}
+@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZWNuaWNvMkBpZnJuLmVkdS5iciIsInJvbGUiOiJURUNOSUNPIiwiZXhwIjoxNzk3NDUzMTQ1LCJpYXQiOjE3OTc0NDk1NDV9._DlTNoLhqUma9d2yqSvSPlklOcP9_MfCU3_6TlSq7cA
 
 ### Login solicitante de demonstração
 POST {{base}}/auth/login
 Content-Type: application/json
 
-{"email":"solicitante@ifrn.edu.br","senha":"password"}
-
-### Login técnico COTIC de demonstração
-POST {{base}}/auth/login
-Content-Type: application/json
-
-{"email":"tecnico.ti@ifrn.edu.br","senha":"password"}
-
-### ADMIN: setores, categorias e usuários
-GET {{base}}/setores?page=0&size=10
-Authorization: Bearer {{token}}
-
-### ADMIN: cadastrar técnico (use setor existente ou crie um setor primeiro)
-POST {{base}}/usuarios
-Authorization: Bearer {{token}}
-Content-Type: application/json
-
-{"nome":"Técnico Novo","email":"tecnico.novo@ifrn.edu.br","senha":"Tecnico123!","matricula":"T0098","tipo":"TECNICO","setorId":1}
-
-### ADMIN: desativar técnico
-PATCH {{base}}/usuarios/2/desativar
-Authorization: Bearer {{token}}
+{"email":"solicitante1@ifrn.edu.br","senha":"Senha123"}
 
 ### SOLICITANTE: abrir chamado (identidade vem do token)
 POST {{base}}/chamados
@@ -48,27 +15,43 @@ Content-Type: application/json
 
 {"titulo":"Wi-Fi indisponível","descricao":"Sem conexão no laboratório 1","local":"Lab 1","categoriaId":2,"prioridade":"ALTA"}
 
+### Login técnico de outro setor
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"tecnico2@ifrn.edu.br","senha":"Senha123"}
+
+### TECNICO: assumir chamado aberto em outro setor
+PATCH {{base}}/chamados/9/assumir
+Authorization: Bearer {{token}}
+
+### Login técnico de demonstração
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"tecnico1@ifrn.edu.br","senha":"Senha123"}
+
 ### Chamados: listagem é limitada pelo perfil autenticado
 GET {{base}}/chamados?status=ABERTO&page=0&size=10&sort=dataAbertura,desc
 Authorization: Bearer {{token}}
 
 ### Detalhar chamado (somente ADMIN, solicitante dono ou técnico do setor)
-GET {{base}}/chamados/7
+GET {{base}}/chamados/9
 Authorization: Bearer {{token}}
 
 ### TECNICO: assumir chamado aberto do próprio setor (sem corpo)
-PATCH {{base}}/chamados/7/assumir
+PATCH {{base}}/chamados/9/assumir
 Authorization: Bearer {{token}}
 
 ### SOLICITANTE dono ou TECNICO atribuído: interação (autor vem do token)
-POST {{base}}/chamados/7/interacoes
+POST {{base}}/chamados/9/interacoes
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {"texto":"Iniciando o diagnóstico do ponto de rede."}
 
 ### TECNICO atribuído: resolver chamado
-PATCH {{base}}/chamados/7/resolver
+PATCH {{base}}/chamados/9/resolver
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
