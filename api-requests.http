@@ -1,6 +1,6 @@
 @base = http://localhost:8080
 # Copie o accessToken retornado pelo login para @token antes das chamadas protegidas.
-@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZWNuaWNvMkBpZnJuLmVkdS5iciIsInJvbGUiOiJURUNOSUNPIiwiZXhwIjoxNzk3NDUzMTQ1LCJpYXQiOjE3OTc0NDk1NDV9._DlTNoLhqUma9d2yqSvSPlklOcP9_MfCU3_6TlSq7cA
+@token =
 
 ### Login solicitante de demonstração
 POST {{base}}/auth/login
