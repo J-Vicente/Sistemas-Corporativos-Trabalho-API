@@ -13,4 +13,6 @@ public record ChamadoResumoResponse(
     LocalDateTime dataAbertura,
     CategoriaResumoResponse categoria,
     UsuarioResumoResponse solicitante,
-    UsuarioResumoResponse tecnico) {}
+    UsuarioResumoResponse tecnico,
+    String categoriaNome,
+    String solicitanteNome) {}

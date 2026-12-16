@@ -57,13 +57,14 @@ public class SetorService {
   }
 
   public SetorResponse update(Long id, SetorUpdateRequest request) {
-    get(id);
+    Setor sector = get(id);
     validateText(request.nome(), "Nome");
     validateText(request.sigla(), "Sigla");
     if (setores.hasOtherSectorWithCode(request.sigla(), id)) {
       throw new BusinessRuleException("Já existe setor com esta sigla");
     }
-    return mapper.toResponse(setores.save(mapper.toEntity(request, id)));
+    mapper.updateEntity(request, sector);
+    return mapper.toResponse(setores.save(sector));
   }
 
   public void delete(Long id) {

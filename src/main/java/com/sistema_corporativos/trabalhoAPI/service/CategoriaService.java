@@ -69,10 +69,11 @@ public class CategoriaService {
   }
 
   public CategoriaResponse update(Long id, CategoriaUpdateRequest request) {
-    get(id);
+    Categoria category = get(id);
     validateText(request.nome(), "Nome");
     Setor sector = getSector(request.setorId());
-    Categoria category = mapper.toEntity(request, id, sector);
+    mapper.updateEntity(request, category);
+    category.setSetor(sector);
     return mapper.toResponse(categorias.save(category));
   }
 

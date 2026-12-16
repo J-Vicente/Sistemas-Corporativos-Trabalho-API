@@ -4,6 +4,7 @@ public final class DomainEnums {
   private DomainEnums() {}
 
   public enum UserType {
+    ADMIN,
     SOLICITANTE,
     TECNICO
   }

@@ -11,5 +11,4 @@ public record ChamadoCreateRequest(
     @NotBlank @Size(max = 3000) String descricao,
     @NotBlank @Size(max = 180) String local,
     Priority prioridade,
-    @NotNull @Positive Long solicitanteId,
     @NotNull @Positive Long categoriaId) {}

@@ -5,6 +5,8 @@ import java.time.Instant;
 import java.util.stream.Collectors;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
@@ -46,6 +48,18 @@ public class ApiExceptionHandler {
   ResponseEntity<ErrorResponse> dataConflict(
       Exception exception, jakarta.servlet.http.HttpServletRequest request) {
     return buildResponse(409, "Registro duplicado ou relacionado a outros dados", request);
+  }
+
+  @ExceptionHandler(AccessDeniedException.class)
+  ResponseEntity<ErrorResponse> accessDenied(
+      AccessDeniedException exception, jakarta.servlet.http.HttpServletRequest request) {
+    return buildResponse(403, "Acesso não permitido", request);
+  }
+
+  @ExceptionHandler(AuthenticationException.class)
+  ResponseEntity<ErrorResponse> authenticationFailed(
+      AuthenticationException exception, jakarta.servlet.http.HttpServletRequest request) {
+    return buildResponse(401, "E-mail ou senha inválidos", request);
   }
 
   private ResponseEntity<ErrorResponse> buildResponse(

@@ -15,6 +15,8 @@ import com.sistema_corporativos.trabalhoAPI.repository.SetorRepository;
 import com.sistema_corporativos.trabalhoAPI.repository.UsuarioRepository;
 import java.util.regex.Pattern;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,11 +28,17 @@ public class UsuarioService {
   private final UsuarioRepository usuarios;
   private final SetorRepository setores;
   private final UsuarioMapper mapper;
+  private final PasswordEncoder passwordEncoder;
 
-  public UsuarioService(UsuarioRepository usuarios, SetorRepository setores, UsuarioMapper mapper) {
+  public UsuarioService(
+      UsuarioRepository usuarios,
+      SetorRepository setores,
+      UsuarioMapper mapper,
+      PasswordEncoder passwordEncoder) {
     this.usuarios = usuarios;
     this.setores = setores;
     this.mapper = mapper;
+    this.passwordEncoder = passwordEncoder;
   }
 
   @Transactional(readOnly = true)
@@ -59,19 +67,37 @@ public class UsuarioService {
   }
 
   public UsuarioResponse create(UsuarioCreateRequest request) {
+    if (request.tipo() != UserType.TECNICO) {
+      throw new AccessDeniedException("O administrador pode cadastrar somente técnicos");
+    }
     validateUser(request.nome(), request.email(), request.matricula(), request.tipo());
     validateUniqueness(request.email(), request.matricula(), null);
     Setor sector = validateAndGetSector(request.tipo(), request.setorId());
     Usuario user = mapper.toEntity(request, sector);
+    user.setSenha(passwordEncoder.encode(request.senha()));
+    user.setAtivo(true);
     return mapper.toResponse(usuarios.save(user));
   }
 
   public UsuarioResponse update(Long id, UsuarioUpdateRequest request) {
-    get(id);
+    Usuario user = get(id);
+    if (user.getTipo() != UserType.TECNICO || request.tipo() != UserType.TECNICO) {
+      throw new AccessDeniedException("Somente técnicos podem ser editados por esta operação");
+    }
     validateUser(request.nome(), request.email(), request.matricula(), request.tipo());
     validateUniqueness(request.email(), request.matricula(), id);
     Setor sector = validateAndGetSector(request.tipo(), request.setorId());
-    Usuario user = mapper.toEntity(request, id, sector);
+    mapper.updateEntity(request, user);
+    user.setSetor(sector);
+    return mapper.toResponse(usuarios.save(user));
+  }
+
+  public UsuarioResponse deactivate(Long id) {
+    Usuario user = get(id);
+    if (user.getTipo() != UserType.TECNICO) {
+      throw new AccessDeniedException("Somente técnicos podem ser desativados");
+    }
+    user.setAtivo(false);
     return mapper.toResponse(usuarios.save(user));
   }
 

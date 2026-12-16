@@ -56,9 +56,8 @@ public class ChamadoController {
   }
 
   @PatchMapping("/{id}/assumir")
-  public ChamadoResponse assign(
-      @PathVariable Long id, @Valid @RequestBody AssumirChamadoRequest request) {
-    return service.assign(id, request);
+  public ChamadoResponse assign(@PathVariable Long id) {
+    return service.assign(id);
   }
 
   @PatchMapping("/{id}/resolver")
@@ -68,9 +67,8 @@ public class ChamadoController {
   }
 
   @PatchMapping("/{id}/cancelar")
-  public ChamadoResponse cancel(
-      @PathVariable Long id, @Valid @RequestBody CancelarChamadoRequest request) {
-    return service.cancel(id, request);
+  public ChamadoResponse cancel(@PathVariable Long id) {
+    return service.cancel(id);
   }
 
   @PostMapping("/{id}/interacoes")

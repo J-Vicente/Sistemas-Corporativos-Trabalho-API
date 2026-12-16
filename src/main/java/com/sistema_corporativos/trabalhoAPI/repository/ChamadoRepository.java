@@ -21,7 +21,9 @@ public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
           + " and (:filterByRequester = false or c.solicitante.id = :requesterId)"
           + " and (:filterByTechnician = false or c.tecnico.id = :technicianId)"
           + " and (:filterByStart = false or c.dataAbertura >= :startDate)"
-          + " and (:filterByEnd = false or c.dataAbertura <= :endDate)")
+          + " and (:filterByEnd = false or c.dataAbertura <= :endDate)"
+          + " and (:restrictToRequester = false or c.solicitante.id = :requesterScopeId)"
+          + " and (:restrictToSector = false or c.categoria.setor.id = :sectorScopeId)")
   Page<Chamado> searchByCriteria(
       @Param("filterByStatus") boolean filterByStatus,
       @Param("status") TicketStatus status,
@@ -39,6 +41,10 @@ public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
       @Param("startDate") LocalDateTime startDate,
       @Param("filterByEnd") boolean filterByEnd,
       @Param("endDate") LocalDateTime endDate,
+      @Param("restrictToRequester") boolean restrictToRequester,
+      @Param("requesterScopeId") Long requesterScopeId,
+      @Param("restrictToSector") boolean restrictToSector,
+      @Param("sectorScopeId") Long sectorScopeId,
       Pageable pageable);
 
   @Query(

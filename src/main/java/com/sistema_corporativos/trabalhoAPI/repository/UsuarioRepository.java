@@ -2,6 +2,7 @@ package com.sistema_corporativos.trabalhoAPI.repository;
 
 import com.sistema_corporativos.trabalhoAPI.model.DomainEnums.UserType;
 import com.sistema_corporativos.trabalhoAPI.model.Usuario;
+import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,6 +12,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
+  Optional<Usuario> findByEmailIgnoreCase(String email);
+
   @Query(
       "select case when count(u) > 0 then true else false end from Usuario u where lower(u.email) ="
           + " lower(:email)")

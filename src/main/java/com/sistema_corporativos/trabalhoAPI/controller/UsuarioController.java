@@ -47,4 +47,9 @@ public class UsuarioController {
       @PathVariable Long id, @Valid @RequestBody UsuarioUpdateRequest request) {
     return service.update(id, request);
   }
+
+  @PatchMapping("/{id}/desativar")
+  public UsuarioResponse deactivate(@PathVariable Long id) {
+    return service.deactivate(id);
+  }
 }

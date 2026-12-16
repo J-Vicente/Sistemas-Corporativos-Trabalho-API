@@ -6,6 +6,7 @@ import com.sistema_corporativos.trabalhoAPI.model.Chamado;
 import com.sistema_corporativos.trabalhoAPI.model.Interacao;
 import com.sistema_corporativos.trabalhoAPI.model.Usuario;
 import java.time.LocalDateTime;
+import java.util.List;
 import org.mapstruct.InjectionStrategy;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -16,6 +17,8 @@ import org.mapstruct.Mapping;
     injectionStrategy = InjectionStrategy.CONSTRUCTOR)
 public interface InteracaoMapper {
   InteracaoResponse toResponse(Interacao interaction);
+
+  List<InteracaoResponse> toResponseList(List<Interacao> interactions);
 
   @Mapping(target = "id", ignore = true)
   @Mapping(target = "texto", source = "request.texto")
